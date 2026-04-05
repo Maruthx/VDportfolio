@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vaishnavi Dhamale — Graphic Designer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Cabinet+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --bg:#f5f0e8;
+  --ink:#0f0f0f;
+  --lime:#c8f53a;
+  --coral:#ff5c3a;
+  --sky:#3ae4ff;
+  --violet:#7c3aff;
+  --pink:#ff3aad;
+  --yellow:#ffe040;
+  --display:'Syne',sans-serif;
+  --body:'Cabinet Grotesk',sans-serif;
+}
+
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--body);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:100;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 40px;
+  background:var(--bg);
+}
+
+.nav-logo{
+  font-family:var(--display);
+  font-weight:800;
+  text-decoration:none;
+  color:var(--ink);
+}
+
+.nav-links{
+  display:flex;
+  gap:24px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  font-size:13px;
+  text-transform:uppercase;
+  color:var(--ink);
+}
+
+.menu-toggle{
+  display:none;
+  font-size:24px;
+  cursor:pointer;
+}
+
+/* HERO */
+.hero{
+  padding:120px 40px 60px;
+}
+
+.hero-name{
+  font-family:var(--display);
+  font-size:clamp(50px,10vw,120px);
+  font-weight:800;
+}
+
+.hero-sub-row{
+  display:flex;
+  gap:30px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
+
+.hero-photo-wrap img{
+  width:160px;
+  height:200px;
+  object-fit:cover;
+}
+
+.hero-desc{
+  max-width:400px;
+}
+
+.btn{
+  display:inline-block;
+  padding:14px 24px;
+  border:2px solid black;
+  text-decoration:none;
+  margin-top:15px;
+}
+
+/* SECTIONS */
+section{
+  padding:80px 40px;
+  scroll-margin-top:80px;
+}
+
+.skills-wrap{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.skill-tag{
+  border:2px solid black;
+  padding:10px 16px;
+}
+
+/* CONTACT */
+.contact-inner{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+  nav{padding:20px;}
+
+  .menu-toggle{display:block;}
+
+  .nav-links{
+    position:absolute;
+    top:70px;
+    right:20px;
+    background:white;
+    flex-direction:column;
+    padding:20px;
+    border:2px solid black;
+    display:none;
+  }
+
+  .nav-links.active{display:flex;}
+
+  .hero{
+    padding:100px 20px;
+  }
+
+  .hero-name{
+    font-size:48px;
+  }
+
+  .hero-sub-row{
+    flex-direction:column;
+  }
+
+  .hero-photo-wrap img{
+    width:120px;
+    height:150px;
+  }
+
+  section{
+    padding:60px 20px;
+  }
+
+  .contact-inner{
+    grid-template-columns:1fr;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">VD.</a>
+
+  <div class="menu-toggle">☰</div>
+
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1 class="hero-name">Vaishnavi Dhamale</h1>
+
+  <div class="hero-sub-row">
+    <div class="hero-photo-wrap">
+      <img src="IMG_7678.png" alt="profile"/>
+    </div>
+
+    <div>
+      <p class="hero-desc">
+        Creative Graphic Designer turning ideas into bold visual stories.
+      </p>
+
+      <a href="mailto:vaishnavidhamale007@gmail.com" class="btn">Say Hello</a>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+
+  <div class="skills-wrap">
+    <div class="skill-tag">Photoshop</div>
+    <div class="skill-tag">Figma</div>
+    <div class="skill-tag">Illustrator</div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner">
+
+    <div>
+      <h2>Let's Work Together</h2>
+    </div>
+
+    <div>
+      <p>Email: vaishnavidhamale007@gmail.com</p>
+      <p>Phone: +91-9665032960</p>
+    </div>
+
+  </div>
+</section>
+
+<script>
+
+// MENU
+const toggle = document.querySelector('.menu-toggle');
+const navLinks = document.querySelector('.nav-links');
+
+toggle.addEventListener('click', ()=>{
+  navLinks.classList.toggle('active');
+});
+
+</script>
+
+</body>
+</html>
